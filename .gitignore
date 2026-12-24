@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.env
+data/
+node_modules/
+apps/web/node_modules/
+apps/web/dist/
+papers/*/
+!papers/.gitkeep
+.DS_Store
+dump.rdb
+.pytest_cache/
+.mypy_cache/

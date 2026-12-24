@@ -1,0 +1,24 @@
+# Polyglot Scholar platform dependencies.
+# Shared runtime pins remain in requirements.txt.
+
+-r requirements.txt
+
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+python-multipart>=0.0.12
+sqlalchemy>=2.0.36
+psycopg[binary]>=3.2.0
+redis>=5.2.0
+langdetect>=1.0.9
+scikit-learn>=1.5.0
+numpy>=1.26.0
+python-docx>=1.1.2
+reportlab>=4.2.0
+pymupdf4llm>=0.0.17
+pydantic>=2.9.0
+
+# Multilingual embeddings. Retrieval falls back to TF-IDF if this is unavailable.
+sentence-transformers>=3.3.0
+lxml>=5.0.0
+argostranslate>=1.9.0
+sentencepiece>=0.2.0
