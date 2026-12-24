@@ -27,6 +27,7 @@ from packages.polyglot.ingest.analysis import paper_analysis_payload
 from packages.polyglot.models import Conversation, Job, Message, Paper, Report
 from packages.polyglot.orchestrator import import_hit, run_research_turn
 from packages.polyglot.reports.export import export_report
+from packages.polyglot.guide import explain_passage, guide_payload, page_image_file
 from packages.polyglot.search.discovery import discover_papers
 from packages.polyglot.seed import seed_library
 from packages.polyglot.translation.detect import detect_language
@@ -76,6 +77,12 @@ class ImportIn(BaseModel):
 class ReportIn(BaseModel):
     conversation_id: str
     kind: str = "pdf"
+
+
+class GuideExplainIn(BaseModel):
+    text: str
+    block_id: str | None = None
+    page: int | None = None
 
 
 def _paper_out(paper: Paper) -> dict:
@@ -218,6 +225,54 @@ def list_papers():
     try:
         papers = session.query(Paper).order_by(Paper.created_at.desc()).all()
         return {"papers": [_paper_out(p) for p in papers]}
+    finally:
+        session.close()
+
+
+@app.get("/api/papers/{paper_id}/guide")
+def get_paper_guide(paper_id: str):
+    session = SessionLocal()
+    try:
+        paper = session.get(Paper, paper_id)
+        if paper is None:
+            raise HTTPException(status_code=404, detail="Paper not found")
+        try:
+            return guide_payload(paper)
+        except Exception as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+    finally:
+        session.close()
+
+
+@app.post("/api/papers/{paper_id}/guide/explain")
+def explain_paper_passage(paper_id: str, body: GuideExplainIn):
+    session = SessionLocal()
+    try:
+        paper = session.get(Paper, paper_id)
+        if paper is None:
+            raise HTTPException(status_code=404, detail="Paper not found")
+        try:
+            return explain_passage(paper, body.text, block_id=body.block_id)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        except Exception as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+    finally:
+        session.close()
+
+
+@app.get("/api/papers/{paper_id}/guide/pages/{page}")
+def get_guide_page_image(paper_id: str, page: int):
+    session = SessionLocal()
+    try:
+        paper = session.get(Paper, paper_id)
+        if paper is None:
+            raise HTTPException(status_code=404, detail="Paper not found")
+        try:
+            path = page_image_file(paper, page)
+        except FileNotFoundError as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
+        return FileResponse(path, media_type="image/png")
     finally:
         session.close()
 
