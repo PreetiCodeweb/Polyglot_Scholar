@@ -1,0 +1,12 @@
+.git
+.venv
+.env
+**/__pycache__
+**/*.pyc
+**/.DS_Store
+node_modules
+apps/web/node_modules
+apps/web/dist
+data
+dump.rdb
+tests

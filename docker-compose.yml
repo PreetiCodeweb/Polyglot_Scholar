@@ -1,0 +1,89 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: polyglot
+      POSTGRES_PASSWORD: polyglot
+      POSTGRES_DB: polyglot
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U polyglot -d polyglot"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    environment:
+      DATABASE_URL: postgresql+psycopg://polyglot:polyglot@db:5432/polyglot
+      REDIS_URL: redis://redis:6379/0
+      CORS_ORIGINS: http://localhost:8080,http://127.0.0.1:8080
+      ARGOS_CHUNK_TYPE: MINISBD
+      AUTO_IMPORT_LIMIT: "2"
+      UNPAYWALL_EMAIL: research@polyglot.local
+      OPENALEX_MAILTO: research@polyglot.local
+      POLYGLOT_ASYNC_JOBS: "0"
+    volumes:
+      - ./papers:/app/papers
+      - ./data:/app/data
+      - ${HOME}/.local/share/argos-translate:/root/.local/share/argos-translate
+      - ${HOME}/.cache/huggingface:/root/.cache/huggingface
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 40s
+
+  worker:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    command: ["python", "apps/api/worker.py"]
+    environment:
+      DATABASE_URL: postgresql+psycopg://polyglot:polyglot@db:5432/polyglot
+      REDIS_URL: redis://redis:6379/0
+      ARGOS_CHUNK_TYPE: MINISBD
+    volumes:
+      - ./papers:/app/papers
+      - ./data:/app/data
+      - ${HOME}/.local/share/argos-translate:/root/.local/share/argos-translate
+      - ${HOME}/.cache/huggingface:/root/.cache/huggingface
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      api:
+        condition: service_healthy
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    ports:
+      - "8080:80"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  pgdata:

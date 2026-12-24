@@ -1,0 +1,17 @@
+# Free-host runtime: no local Argos/MiniLM models, so the image fits 512 MB–2 GB plans.
+-r requirements.txt
+
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+python-multipart>=0.0.12
+sqlalchemy>=2.0.36
+psycopg[binary]>=3.2.0
+redis>=5.2.0
+langdetect>=1.0.9
+scikit-learn>=1.5.0
+numpy>=1.26.0
+python-docx>=1.1.2
+reportlab>=4.2.0
+pymupdf4llm>=0.0.17
+pydantic>=2.9.0
+lxml>=5.0.0

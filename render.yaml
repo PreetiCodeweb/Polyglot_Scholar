@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: polyglot-scholar
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: POLYGLOT_PUBLIC_TRANSLATE
+        value: "1"
+      - key: LIBRETRANSLATE_URL
+        value: https://translate.adminforge.de
+      - key: POLYGLOT_ASYNC_JOBS
+        value: "0"
+      - key: AUTO_IMPORT_LIMIT
+        value: "2"
+      - key: CORS_ORIGINS
+        value: "*"
