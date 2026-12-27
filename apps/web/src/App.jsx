@@ -513,7 +513,6 @@ export default function App() {
   const [history, setHistory] = useState([]);
   const [status, setStatus] = useState("");
   const [error, setError] = useState("");
-  const [health, setHealth] = useState(null);
   const [guidePaperId, setGuidePaperId] = useState(null);
 
   const readyPapers = useMemo(() => papers.filter((p) => p.status === "ready"), [papers]);
@@ -531,7 +530,6 @@ export default function App() {
   useEffect(() => {
     refreshLibrary().catch((err) => setError(err.message));
     refreshHistory().catch(() => {});
-    api.health().then(setHealth).catch(() => {});
   }, []);
 
   function togglePaper(id) {
@@ -666,14 +664,6 @@ export default function App() {
             </button>
           ))}
         </nav>
-        <div className="sidebar-foot">
-          <p>Translate the question and the papers, then brief in your language.</p>
-          {health ? (
-            <p>
-              {health.database} · Redis {health.redis ? "on" : "off"}
-            </p>
-          ) : null}
-        </div>
       </aside>
       <div className="workspace">
         <main className="workspace-inner">
