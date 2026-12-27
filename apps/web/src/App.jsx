@@ -26,6 +26,7 @@ const LANGUAGE_NAMES = {
   en: "English",
   es: "Spanish",
   hi: "Hindi",
+  bn: "Bengali",
   zh: "Chinese",
   fr: "French",
   de: "German",
@@ -55,6 +56,37 @@ function formatDate(value) {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "";
   return date.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+}
+
+function AnswerBox({ boxRef, question, answer, citations, messages, waiting, error, emptyHint }) {
+  const turns = messages?.length
+    ? messages
+    : question || answer
+      ? [
+          question ? { id: "question", role: "user", content: question, citations: [] } : null,
+          answer ? { id: "answer", role: "assistant", content: answer, citations: citations || [] } : null,
+        ].filter(Boolean)
+      : [];
+
+  return (
+    <article className="answer-box" ref={boxRef}>
+      <p className="page-kicker">Answer</p>
+      {waiting ? <p className="brief">Working on the answer…</p> : null}
+      {error ? <p className="banner error">{error}</p> : null}
+      {turns.map((message) => (
+        <div className="answer-turn" key={message.id}>
+          <p className="brief-role">{message.role === "assistant" ? "Answer" : "Question"}</p>
+          <p className="brief">{message.content}</p>
+          {(message.citations || []).map((cite) => (
+            <p className="cite" key={`${message.id}-${cite.id}`}>
+              [{cite.id}] {cite.paper_title} / {cite.section}: {cite.quote}
+            </p>
+          ))}
+        </div>
+      ))}
+      {!waiting && !error && !turns.length ? <p className="meta-line">{emptyHint}</p> : null}
+    </article>
+  );
 }
 
 function ComparisonTable({ rows }) {
@@ -514,6 +546,19 @@ export default function App() {
   const [status, setStatus] = useState("");
   const [error, setError] = useState("");
   const [guidePaperId, setGuidePaperId] = useState(null);
+  const [asking, setAsking] = useState(false);
+  const [searching, setSearching] = useState(false);
+  const [askError, setAskError] = useState("");
+  const [searchError, setSearchError] = useState("");
+  const [discoverAnswer, setDiscoverAnswer] = useState("");
+  const researchAnswerRef = useRef(null);
+  const discoverAnswerRef = useRef(null);
+
+  function scrollToAnswer(ref) {
+    requestAnimationFrame(() => {
+      ref.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
 
   const readyPapers = useMemo(() => papers.filter((p) => p.status === "ready"), [papers]);
 
@@ -543,19 +588,30 @@ export default function App() {
   }
 
   async function onSearch() {
+    if (!discoverQuery.trim()) return;
     setError("");
+    setSearchError("");
+    setSearching(true);
     setStatus("Detecting language, translating the query, and searching scholarly indexes…");
+    scrollToAnswer(discoverAnswerRef);
     try {
       const data = await api.search(discoverQuery);
       setHits(data.results || []);
       setDiscoverMeta(data);
+      setDiscoverAnswer(data.answer || "");
+      await refreshHistory();
       setStatus(
         `Found ${data.results?.length || 0} papers` +
           (data.errors && Object.keys(data.errors).length ? ` · source issues: ${Object.keys(data.errors).join(", ")}` : "")
       );
+      scrollToAnswer(discoverAnswerRef);
     } catch (err) {
       setError(err.message);
+      setSearchError(err.message);
       setStatus("");
+      scrollToAnswer(discoverAnswerRef);
+    } finally {
+      setSearching(false);
     }
   }
 
@@ -596,7 +652,10 @@ export default function App() {
   async function onAsk() {
     if (!researchQuery.trim()) return;
     setError("");
-    setStatus("Detecting language, searching sources, translating papers, retrieving evidence, verifying claims…");
+    setAskError("");
+    setAsking(true);
+    setStatus("Detecting language, retrieving evidence from the library, verifying claims…");
+    scrollToAnswer(researchAnswerRef);
     try {
       await onDetect();
       const ids = selectedIds.length ? selectedIds : readyPapers.map((p) => p.id);
@@ -608,18 +667,31 @@ export default function App() {
       await refreshLibrary();
       await refreshHistory();
       setStatus(data.synthesis?.partial ? "Answer ready (partial translation)" : "Answer ready");
+      scrollToAnswer(researchAnswerRef);
     } catch (err) {
       setError(err.message);
+      setAskError(err.message);
       setStatus("");
+      scrollToAnswer(researchAnswerRef);
+    } finally {
+      setAsking(false);
     }
   }
 
   async function openConversation(id) {
-    const convo = await api.conversation(id);
-    setConversationId(id);
-    setMessages(convo.messages || []);
-    setSessionExtra(convo.extra || {});
-    setTab("Research");
+    setError("");
+    try {
+      const convo = await api.conversation(id);
+      setConversationId(id);
+      setMessages(convo.messages || []);
+      setSessionExtra(convo.extra || {});
+      setAskError("");
+      await refreshHistory();
+      setTab("Research");
+      scrollToAnswer(researchAnswerRef);
+    } catch (err) {
+      setError(err.message);
+    }
   }
 
   function openReadingGuide(paperId) {
@@ -675,13 +747,13 @@ export default function App() {
               <p className="page-kicker">Research desk</p>
               <h2 className="page-title">Ask across languages, then read the brief.</h2>
               <p className="page-lead">
-                Write in Hindi, Spanish, English, or another language. The question and papers are translated to English, then the brief returns in your language.
+                Write in Hindi, Spanish, English, Bengali, or another language. The question and papers are translated to English, then the brief returns in your language.
               </p>
               <div className="writing-surface">
                 <textarea
                   value={researchQuery}
                   onChange={(e) => setResearchQuery(e.target.value)}
-                  placeholder="Ask in Hindi, Spanish, English, or another language. The query and papers are translated to English, then the brief is written in your language."
+                  placeholder="Ask in Hindi, Spanish, English, Bengali, or another language. The query and papers are translated to English, then the brief is written in your language."
                 />
                 <div className="surface-foot">
                   <div className="action-row">
@@ -703,6 +775,13 @@ export default function App() {
                   )}
                 </div>
               </div>
+              <AnswerBox
+                boxRef={researchAnswerRef}
+                messages={messages}
+                waiting={asking}
+                error={askError}
+                emptyHint="Ask a question to see the answer here."
+              />
               {detected ? (
                 <p className="meta-line" style={{ marginTop: 12 }}>
                   English query: {typeof detected.english === "string" ? detected.english : detected.english.text}
@@ -720,7 +799,7 @@ export default function App() {
                   <div className="section-head">
                     <div>
                       <h3>Papers for this question</h3>
-                      <p className="meta-line">Leave all unchecked to use the library plus newly discovered open papers.</p>
+                      <p className="meta-line">Leave all unchecked to answer from the ready library papers.</p>
                     </div>
                   </div>
                   {readyPapers.map((paper) => (
@@ -738,17 +817,6 @@ export default function App() {
                   ))}
                 </div>
               ) : null}
-              {messages.map((message) => (
-                <article className="brief-sheet" key={message.id}>
-                  <p className="brief-role">{message.role}</p>
-                  <p className="brief">{message.content}</p>
-                  {(message.citations || []).map((cite) => (
-                    <p className="cite" key={`${message.id}-${cite.id}`}>
-                      [{cite.id}] {cite.paper_title} / {cite.section}: {cite.quote}
-                    </p>
-                  ))}
-                </article>
-              ))}
               {(extra.verification || []).length ? (
                 <div className="section-block">
                   <div className="section-head">
@@ -802,6 +870,14 @@ export default function App() {
                 />
                 <button className="btn btn-primary" onClick={onSearch}>Search</button>
               </div>
+              <AnswerBox
+                boxRef={discoverAnswerRef}
+                question={discoverMeta?.original_query || ""}
+                answer={discoverAnswer}
+                waiting={searching}
+                error={searchError}
+                emptyHint="Search to see the answer here."
+              />
               {discoverMeta ? (
                 <p className="meta-line" style={{ marginTop: 14 }}>
                   Detected {languageLabel(discoverMeta.detected?.language)}. English query: {discoverMeta.english_query}
@@ -891,19 +967,23 @@ export default function App() {
             <section>
               <p className="page-kicker">Session archive</p>
               <h2 className="page-title">History</h2>
-              <p className="page-lead">Return to an earlier research session and continue from the saved brief.</p>
+              <p className="page-lead">Return to an earlier search or research question and read the saved answer.</p>
               {!history.length ? (
                 <div className="empty-state">
                   <h3>No sessions yet</h3>
-                  <p className="page-lead">Ask a research question to start the archive.</p>
+                  <p className="page-lead">Ask a research question or search Discover to start the archive.</p>
                 </div>
               ) : null}
               {history.map((item) => (
                 <article className="history-row" key={item.id}>
                   <div>
-                    <h3>{item.title}</h3>
+                    <h3>{item.query || item.title}</h3>
+                    <p className="history-answer">
+                      {item.has_answer ? item.answer_preview || item.answer : "Answer missing"}
+                    </p>
                     <div className="history-meta">
                       <span className="lang-chip">{languageLabel(item.user_language)}</span>
+                      <span className="status-chip">{item.kind === "discover" ? "Discover search" : "Research question"}</span>
                       {item.created_at ? <span className="mono">{formatDate(item.created_at)}</span> : null}
                     </div>
                   </div>

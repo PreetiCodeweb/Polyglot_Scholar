@@ -228,7 +228,7 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 400; letter-spacing: -0
 }
 .section-head h3 { margin: 0; font-size: 28px; }
 
-.paper-choice, .archive-row, .discover-item, .history-row, .brief-sheet {
+.paper-choice, .archive-row, .discover-item, .history-row, .brief-sheet, .answer-box {
   background: var(--paper);
   border: 1px solid var(--border);
 }
@@ -260,7 +260,15 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 400; letter-spacing: -0
   align-items: center;
 }
 
-.brief-sheet { padding: 22px 24px; margin: 14px 0; box-shadow: var(--shadow); }
+.brief-sheet, .answer-box {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  padding: 22px 24px;
+  margin: 14px 0;
+  box-shadow: var(--shadow);
+}
+.answer-box { margin-top: 16px; }
+.answer-turn + .answer-turn { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
 .brief-role {
   font-family: var(--mono);
   font-size: 11px;
@@ -292,6 +300,12 @@ th { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-tra
 .history-row {
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
+}
+.history-answer {
+  margin: 8px 0 10px;
+  color: #5f574c;
+  line-height: 1.6;
+  white-space: pre-wrap;
 }
 .original-title { font-family: var(--serif); font-style: italic; color: var(--taupe); }
 
