@@ -1,4 +1,4 @@
-"""Runtime configuration for Polyglot Scholar."""
+"""Runtime configuration for Polyglot."""
 
 from __future__ import annotations
 
@@ -64,7 +64,7 @@ AUTO_IMPORT_LIMIT = int(os.environ.get("AUTO_IMPORT_LIMIT", "2"))
 SEARCH_TIMEOUT_SECONDS = int(os.environ.get("SEARCH_TIMEOUT_SECONDS", "18"))
 SCRAPE_USER_AGENT = os.environ.get(
     "SCRAPE_USER_AGENT",
-    "PolyglotScholar/0.2 (research; +https://localhost)",
+    "Polyglot/0.2 (research; +https://localhost)",
 )
 CORS_ORIGINS = [
     origin.strip()

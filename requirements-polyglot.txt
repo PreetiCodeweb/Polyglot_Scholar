@@ -1,4 +1,4 @@
-# Polyglot Scholar platform dependencies.
+# Polyglot platform dependencies.
 # Shared runtime pins remain in requirements.txt.
 
 -r requirements.txt

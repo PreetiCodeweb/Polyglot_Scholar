@@ -1,1 +1,1 @@
-"""Polyglot Scholar platform packages."""
+"""Polyglot platform packages."""

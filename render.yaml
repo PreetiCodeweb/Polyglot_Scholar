@@ -7,7 +7,7 @@ databases:
 
 services:
   - type: web
-    name: polyglot-scholar
+    name: polyglot
     runtime: docker
     plan: free
     region: oregon

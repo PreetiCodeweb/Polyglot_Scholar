@@ -1,4 +1,4 @@
-# Polyglot Scholar — shared runtime dependencies
+# Polyglot — shared runtime dependencies
 #
 # PDF parsing uses Mathpix (tools/api_mathpix.py), MinerU (tools/api_mineru.py),
 # or the local PyMuPDF fallback. Install with: pip install -r requirements-polyglot.txt

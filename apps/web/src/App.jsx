@@ -646,7 +646,7 @@ export default function App() {
           <BrandMark />
           <div>
             <p className="brand-kicker">Research journal</p>
-            <h1>Polyglot Scholar</h1>
+            <h1>Polyglot</h1>
           </div>
         </div>
         <nav className="nav-list" aria-label="Primary">

@@ -42,7 +42,7 @@ def _escape(value: object) -> str:
 def _lines(conversation: dict) -> list[str]:
     payload = _brief_payload(conversation)
     lines = [
-        "Polyglot Scholar literature brief",
+        "Polyglot literature brief",
         f"Session: {payload['title']}",
         f"Language: {payload['language']}",
         f"Intent: {payload['intent']}",
@@ -95,7 +95,7 @@ def export_pdf(conversation: dict, report_id: str) -> Path:
         body.leading = 12
         doc = SimpleDocTemplate(str(path), pagesize=letter, leftMargin=36, rightMargin=36, topMargin=36, bottomMargin=36)
         story = [
-            Paragraph("Polyglot Scholar literature brief", styles["Title"]),
+            Paragraph("Polyglot literature brief", styles["Title"]),
             Paragraph(_escape(f"Session: {payload['title']}"), body),
             Paragraph(_escape(f"Language: {payload['language']}"), body),
             Paragraph(_escape(f"Intent: {payload['intent']}"), body),
@@ -190,7 +190,7 @@ def export_docx(conversation: dict, report_id: str) -> Path:
 
     payload = _brief_payload(conversation)
     doc = Document()
-    doc.add_heading("Polyglot Scholar literature brief", level=1)
+    doc.add_heading("Polyglot literature brief", level=1)
     doc.add_paragraph(f"Session: {payload['title']}")
     doc.add_paragraph(f"Language: {payload['language']}")
     doc.add_paragraph(f"Intent: {payload['intent']}")

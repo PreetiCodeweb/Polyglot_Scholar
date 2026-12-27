@@ -1,6 +1,6 @@
-# Polyglot Scholar
+# Polyglot
 
-Polyglot Scholar is a multilingual research-paper workspace. Ask a question in Hindi, Spanish, Chinese, English, or another language. The app detects the language, searches scholarly sources, translates papers into English working copies, writes a cited brief in your language, and opens a reading guide for any paper in the library.
+Polyglot is a multilingual research-paper workspace. Ask a question in Hindi, Spanish, Chinese, English, or another language. The app detects the language, searches scholarly sources, translates papers into English working copies, writes a cited brief in your language, and opens a reading guide for any paper in the library.
 
 ## Live links
 
@@ -27,7 +27,7 @@ The repository includes five sample papers for Render testing: Spanish, Hindi, C
 ## Repository layout
 
 ```text
-polyglot-scholar/
+polyglot/
 ├── apps/
 │   ├── api/                 FastAPI app and background worker
 │   └── web/                 React interface
@@ -95,8 +95,8 @@ Open `http://127.0.0.1:8080`.
 The root `Dockerfile` builds the web app and serves it from FastAPI. It stores papers in SQLite and can translate through public LibreTranslate mirrors:
 
 ```bash
-docker build -t polyglot-scholar-host .
-docker run --rm -p 8000:8000 -e PORT=8000 polyglot-scholar-host
+docker build -t polyglot-host .
+docker run --rm -p 8000:8000 -e PORT=8000 polyglot-host
 ```
 
 ## Tools

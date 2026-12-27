@@ -1,4 +1,4 @@
-"""Load organized paper artifacts into Polyglot Scholar tables."""
+"""Load organized paper artifacts into Polyglot tables."""
 
 from __future__ import annotations
 

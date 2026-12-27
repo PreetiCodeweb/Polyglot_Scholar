@@ -1,4 +1,4 @@
-"""Polyglot Scholar HTTP API."""
+"""Polyglot HTTP API."""
 
 from __future__ import annotations
 
@@ -39,7 +39,7 @@ init_db()
 restore_library_files()
 seed_library()
 
-app = FastAPI(title="Polyglot Scholar", version="0.2.0")
+app = FastAPI(title="Polyglot", version="0.2.0")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=CORS_ORIGINS or ["*"],
@@ -117,7 +117,7 @@ def health():
     dialect = "postgresql" if DATABASE_URL.startswith("postgresql") else "sqlite"
     return {
         "ok": True,
-        "service": "polyglot-scholar",
+        "service": "polyglot",
         "database": dialect,
         "redis": cache.get("redis"),
     }
