@@ -2,6 +2,17 @@
 
 Polyglot Scholar is a multilingual research-paper workspace. Ask a question in Hindi, Spanish, Chinese, English, or another language. The app detects the language, searches scholarly sources, translates papers into English working copies, writes a cited brief in your language, and opens a reading guide for any paper in the library.
 
+## Live links
+
+- Website: [https://polyglot-scholar.onrender.com](https://polyglot-scholar.onrender.com)
+- Health check: [https://polyglot-scholar.onrender.com/api/health](https://polyglot-scholar.onrender.com/api/health)
+- API docs: [https://polyglot-scholar.onrender.com/docs](https://polyglot-scholar.onrender.com/docs)
+- GitHub: [https://github.com/PreetiCodeweb/Polyglot_Scholar](https://github.com/PreetiCodeweb/Polyglot_Scholar)
+- Render web service: [https://dashboard.render.com/web/srv-dcojvsbtqb8s7382qljg](https://dashboard.render.com/web/srv-dcojvsbtqb8s7382qljg)
+- Render Postgres: [https://dashboard.render.com/d/dpg-dcojo9cipgvc73fo002g-a](https://dashboard.render.com/d/dpg-dcojo9cipgvc73fo002g-a)
+
+The free Render web service sleeps after 15 idle minutes and can take about a minute to wake.
+
 ## Features
 
 - Detects the query language and translates non-English questions before search.
