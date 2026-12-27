@@ -13,7 +13,64 @@ Polyglot is a multilingual research-paper workspace. Ask a question in Hindi, Sp
 
 The free Render web service sleeps after 15 idle minutes and can take about a minute to wake.
 
+## See it working
+
+These screenshots are from the live site.
+
+### Research desk
+
+Ask in Hindi, Spanish, Bengali, English, or another language. The Answer box sits under the Ask panel.
+
+![Research desk with the Ask panel and empty Answer box](docs/screenshots/research-ask.png)
+
+### Hindi answer
+
+A Hindi question is translated to English, answered from the library, and written back in Hindi.
+
+![Hindi research question with the brief in the Answer box](docs/screenshots/research-answer.png)
+
+### Discover
+
+Search scholarly indexes, read the saved brief, then browse the matching papers.
+
+![Discover search with the answer box and paper results](docs/screenshots/discover-search.png)
+
+### Library
+
+The live library holds the sample papers used for testing, including Hindi, Spanish, Chinese, and English PDFs.
+
+![Library listing the sample papers](docs/screenshots/library.png)
+
+### Reading guide
+
+Select a paragraph to see what that section is doing and read the English translation.
+
+![Reading guide with a selected Hindi passage and English translation](docs/screenshots/reading-guide.png)
+
+### History
+
+Ask and Discover sessions are saved with the question and answer preview.
+
+![History showing saved questions and answer previews](docs/screenshots/history.png)
+
+## Try it on Render
+
+1. Open [https://polyglot-scholar.onrender.com](https://polyglot-scholar.onrender.com). If the page is slow, wait for the free service to wake.
+2. On **Research**, ask `वैज्ञानिक लेखों की समीक्षा कैसे की जाती है?` or `What methods are used to review scientific papers?`.
+3. Read the brief in the Answer box under the Ask panel.
+4. On **Discover**, search `literature review methods` and read the answer above the paper list.
+5. On **Library**, open a reading guide and select a paragraph.
+6. On **History**, reopen a saved question and confirm the answer is still there.
+
 The repository includes five sample papers for Render testing: Spanish, Hindi, Chinese, and two English arXiv papers. After deploy they appear in the Library.
+
+## How a question is answered
+
+1. Detect the query language, including Hindi, Spanish, Bengali, and English.
+2. Translate the question to English.
+3. Retrieve passages from the ready library papers.
+4. Write a cited brief and translate it back into the user's language.
+5. Save the question and answer in History.
 
 ## Features
 
@@ -23,6 +80,7 @@ The repository includes five sample papers for Render testing: Spanish, Hindi, C
 - Translates papers into English while keeping citations, numbers, and math in place.
 - Writes a cited brief in the user's language and exports PDF or DOCX literature reports.
 - Opens a reading guide: select a passage, see what that section is doing, and read the English translation.
+- Saves Research and Discover sessions in History with the answer preview.
 
 ## Repository layout
 
@@ -34,6 +92,7 @@ polyglot/
 ├── packages/polyglot/       Search, ingest, translation, retrieval, synthesis, guide
 ├── tools/                   PDF parse, render, and organize helpers
 ├── papers/                  Sample papers and runtime paper folders
+├── docs/screenshots/        Live website screenshots used in this README
 ├── tests/
 ├── Dockerfile               Single-container public host image
 ├── docker-compose.yml       Local Postgres, Redis, API, worker, and web UI
