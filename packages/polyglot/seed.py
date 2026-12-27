@@ -12,6 +12,7 @@ from packages.polyglot.db import SessionLocal
 from packages.polyglot.ingest.analysis import persist_paper_analysis
 from packages.polyglot.models import Paper
 from packages.polyglot.retrieval.hybrid import index_chunks
+from packages.polyglot.storage import persist_paper_pdf
 from packages.polyglot.translation.detect import detect_language
 
 
@@ -109,6 +110,7 @@ def seed_library() -> int:
             )
             session.add(paper)
             session.commit()
+            persist_paper_pdf(session, paper)
             try:
                 persist_paper_analysis(session, paper)
                 index_chunks(session, paper)

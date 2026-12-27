@@ -30,11 +30,13 @@ from packages.polyglot.reports.export import export_report
 from packages.polyglot.guide import explain_passage, guide_payload, page_image_file
 from packages.polyglot.search.discovery import discover_papers
 from packages.polyglot.seed import seed_library
+from packages.polyglot.storage import persist_paper_pdf, restore_library_files
 from packages.polyglot.translation.detect import detect_language
 from packages.polyglot.translation.service import translate_preserving_citations
 
 ensure_dirs()
 init_db()
+restore_library_files()
 seed_library()
 
 app = FastAPI(title="Polyglot Scholar", version="0.2.0")
@@ -158,6 +160,7 @@ def _create_upload_paper(filename: str, content: bytes) -> dict:
         )
         session.add(paper)
         session.commit()
+        persist_paper_pdf(session, paper, content)
         job = enqueue("ingest", {"pdf_path": str(pdf_path)}, paper_id=paper.id)
         session.refresh(paper)
         return {"paper": _paper_out(paper), "job_id": job.id}

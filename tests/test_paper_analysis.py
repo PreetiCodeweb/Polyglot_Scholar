@@ -47,7 +47,7 @@ class PaperAnalysisTests(unittest.TestCase):
 
             engine = create_engine(f"sqlite:///{Path(tmp) / 'test.db'}", future=True)
             apply_migrations(engine)
-            self.assertEqual(current_revision(engine), 4)
+            self.assertEqual(current_revision(engine), 5)
             Session = sessionmaker(bind=engine, future=True)
             session = Session()
             paper = Paper(

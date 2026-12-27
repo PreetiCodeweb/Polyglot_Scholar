@@ -15,6 +15,7 @@ from .models import (
     Job,
     Message,
     Paper,
+    PaperFile,
     PaperReference,
     PaperSection,
     QueryRecord,
@@ -171,11 +172,17 @@ def _migration_004_spec_storage(engine: Engine) -> None:
     _create_index(engine, "ix_search_cache_query", "search_cache", "query")
 
 
+def _migration_005_paper_files(engine: Engine) -> None:
+    """Store paper PDFs in the database so hosts with ephemeral disks can restore them."""
+    _create_tables(engine, (PaperFile.__table__,))
+
+
 MIGRATIONS = (
     (1, "baseline_original_tables", _migration_001_baseline),
     (2, "paper_sections_and_references", _migration_002_paper_analysis),
     (3, "query_indexes", _migration_003_query_indexes),
     (4, "spec_storage_and_translation", _migration_004_spec_storage),
+    (5, "paper_files", _migration_005_paper_files),
 )
 
 

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 
-from sqlalchemy import DateTime, Float, ForeignKey, Index, Integer, String, Text, UniqueConstraint
+from sqlalchemy import DateTime, Float, ForeignKey, Index, Integer, LargeBinary, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.types import JSON
 
@@ -72,6 +72,24 @@ class Paper(Base):
         cascade="all, delete-orphan",
         order_by="PaperReference.ordinal",
     )
+    stored_file: Mapped["PaperFile | None"] = relationship(
+        back_populates="paper",
+        cascade="all, delete-orphan",
+        uselist=False,
+    )
+
+
+class PaperFile(Base):
+    __tablename__ = "paper_files"
+
+    paper_id: Mapped[str] = mapped_column(
+        ForeignKey("papers.id", ondelete="CASCADE"), primary_key=True
+    )
+    filename: Mapped[str] = mapped_column(String(512), default="paper.pdf")
+    pdf_bytes: Mapped[bytes] = mapped_column(LargeBinary, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+    paper: Mapped[Paper] = relationship(back_populates="stored_file")
 
 
 class PaperSection(Base):

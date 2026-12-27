@@ -12,6 +12,7 @@ from packages.polyglot.http import download_bytes
 from packages.polyglot.ingest.analysis import persist_paper_analysis
 from packages.polyglot.ingest.pipeline import ingest_pdf, ingest_scraped_text, save_upload
 from packages.polyglot.models import Conversation, Job, Message, Paper, QueryRecord
+from packages.polyglot.storage import persist_paper_pdf
 from packages.polyglot.retrieval.hybrid import hybrid_search, index_chunks
 from packages.polyglot.search.discovery import discover_papers, resolve_open_pdf
 from packages.polyglot.search.schema import PaperHit
@@ -33,6 +34,7 @@ def apply_ingest_result(session: Session, paper: Paper, result: dict) -> None:
     session.commit()
     persist_paper_analysis(session, paper)
     index_chunks(session, paper)
+    persist_paper_pdf(session, paper)
     paper.status = "ready"
     session.commit()
 
@@ -122,6 +124,7 @@ def import_hit(session: Session, hit_data: dict) -> Paper | None:
     )
     session.add(paper)
     session.commit()
+    persist_paper_pdf(session, paper)
     if hit.pdf_url:
         result = ingest_pdf(pdf_path, paper_id=paper.id)
     else:
