@@ -1,0 +1,3 @@
+### **4.7 AAN-based datasets** 
+
+The ACL Anthology Network (AAN) [81–83] is a networked database containing papers, authors and citations from the area of computational linguistics<sup>18</sup> . It consists of three networks representing paper-citation relations, authorcollaboration relations and the author-citation relations. The original dataset contains 24,766 papers and 124,857 citations [71]. Datasets building upon this source usually do not contain labelled user interaction data even though the paper-citation, author-collaboration or authorcitation relationships could be utilised to replace this data.

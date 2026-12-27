@@ -1,0 +1,7 @@
+#### **7.2.6 Explainability** 
+
+Confidence in the recommendation system has already been mentioned by Beel et al. [16] as an example of what could enhance users’ satisfaction but what is overlooked in approaches in favour of accuracy. This aspect should be considered with more vigour as the general research area of explainable recommendation has gained immense traction [120]. Gingstad et al. [36] regard explainability as a core component of paper recommendation systems. Xie et al. [116] mention explainability as a key feature of their approach but do not state how they achieve it or if their explanations satisfy users. Suggestions of recommendation systems should be explainable to enhance their trustworthiness and make them more engaging [66]. Here, different explanation goals such as effectiveness, efficiency, transparency or trust and their influence on each other should be considered [10]. If an approach uses neural networks [24,37,49,56] it is oftentimes impossible to explain why the system learned, that a specific suggested paper might be relevant. 
+
+Lee et al. [51] introduce a general approach which could be applied to any paper recommendation system to generate explanations for recommendations. Even though this option seems to help solve the described problem it is not clear how valuable post-hoc explanations are compared to systems which construct them directly. 
+
+_Desirable Goal_ The conceptualisation of recommendation systems which comprehensibly explain their users why a specific paper is suggested.

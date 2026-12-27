@@ -13,6 +13,8 @@ Polyglot Scholar is a multilingual research-paper workspace. Ask a question in H
 
 The free Render web service sleeps after 15 idle minutes and can take about a minute to wake.
 
+The repository includes five sample papers for Render testing: Spanish, Hindi, Chinese, and two English arXiv papers. After deploy they appear in the Library.
+
 ## Features
 
 - Detects the query language and translates non-English questions before search.
@@ -31,7 +33,7 @@ polyglot-scholar/
 │   └── web/                 React interface
 ├── packages/polyglot/       Search, ingest, translation, retrieval, synthesis, guide
 ├── tools/                   PDF parse, render, and organize helpers
-├── papers/                  Per-paper inputs and outputs (created at runtime)
+├── papers/                  Sample papers and runtime paper folders
 ├── tests/
 ├── Dockerfile               Single-container public host image
 ├── docker-compose.yml       Local Postgres, Redis, API, worker, and web UI

@@ -1,0 +1,11 @@
+{
+  "language": "en",
+  "english_engine": "identity",
+  "translation_status": "skipped",
+  "original_title": "LitLLM: A Toolkit for Scientific Literature Review",
+  "english_title": "LitLLM: A Toolkit for Scientific Literature Review",
+  "original_md": "metadata/paper/original.md",
+  "english_md": "metadata/paper/english.md",
+  "skill_md": "metadata/2402.01788/mathpix/2402.01788.md",
+  "partial": false
+}

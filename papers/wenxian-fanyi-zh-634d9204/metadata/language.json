@@ -1,0 +1,11 @@
+{
+  "language": "zh",
+  "english_engine": "mymemory",
+  "translation_status": "complete",
+  "original_title": "科学论文的多语言综述方法",
+  "english_title": "Multilingual Review Methodology for Scientific Papers",
+  "original_md": "metadata/paper/original.md",
+  "english_md": "metadata/paper/english.md",
+  "skill_md": "metadata/wenxian-fanyi-zh/mathpix/wenxian-fanyi-zh.md",
+  "partial": false
+}

@@ -1,0 +1,11 @@
+{
+  "language": "en",
+  "english_engine": "identity",
+  "translation_status": "skipped",
+  "original_title": "Scientific paper recommendation systems: a literature review of recent publications",
+  "english_title": "Scientific paper recommendation systems: a literature review of recent publications",
+  "original_md": "metadata/paper/original.md",
+  "english_md": "metadata/paper/english.md",
+  "skill_md": "metadata/2201.00682/mathpix/2201.00682.md",
+  "partial": false
+}

@@ -1,0 +1,11 @@
+{
+  "language": "hi",
+  "english_engine": "mymemory",
+  "translation_status": "complete",
+  "original_title": "वैज्ञानिक लेखों की बहुभाषी समीक्षा",
+  "english_title": "Multilingual review of scientific articles",
+  "original_md": "metadata/paper/original.md",
+  "english_md": "metadata/paper/english.md",
+  "skill_md": "metadata/sahitya-samiksha-hi/mathpix/sahitya-samiksha-hi.md",
+  "partial": false
+}

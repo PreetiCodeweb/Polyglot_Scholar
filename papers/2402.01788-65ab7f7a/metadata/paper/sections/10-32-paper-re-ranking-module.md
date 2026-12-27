@@ -1,0 +1,5 @@
+### **3.2 Paper Re-Ranking Module** 
+
+Recent efforts have explored the application of proprietary LLMs for ranking (Sun et al., 2023; Ma 
+
+et al., 2023) as well as open-source models like (Pradeep et al., 2023a,b). These approaches provide a combined list of passages directly as input to the model and retrieve the re-ordered ranking list (Zhang et al., 2023). Typically, a retriever first filters top-k potential candidates, which are then re-ranked by an LLM to provide the final output list. In our work, we explore the instructional _permutation generation_ approach (Sun et al., 2023) where the model is prompted to generate a permutation of the different papers in descending order based on the relevance to the user-provided abstract, and _debate-ranking with attribution_ (Rahaman et al., 2024; Agarwal et al., 2024) where an LLM is prompted to (1) generate arguments for and against including the candidate paper and (2) output a final probability of including the candidate based on the arguments. Figure 5 showcases the prompt we used for LLM-based re-ranking.

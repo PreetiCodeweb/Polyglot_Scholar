@@ -1,0 +1,9 @@
+##### **<mark>RAG prompt</mark>** 
+
+You will be provided with an abstract of a scientific document and other references papers in triple quotes. Your task is to write the related work section of the document using only the provided abstracts and other references papers. Please write the related work section creating a cohesive storyline by doing a critical analysis of prior work comparing the strengths and weaknesses while also motivating the proposed approach. You should cite the other related documents as [#] whenever you are referring it in the related work. Do not write it as Reference #. Do not cite abstract. Do not include any extra notes or newline characters at the end. Do not copy the abstracts of reference papers directly but compare and contrast to the main work concisely. Do not provide the output in bullet points. Do not provide references at the end. Please cite all the provided reference papers. ```Abstract: {abstract} References: [1]: {text} [2]: {text} ``` 
+
+Figure 6: Prompt for Retrieval Augmented Generation 
+
+menting the generation model with an information retrieval module. The RAG principles have been subsequently used for dialogue generation in taskoriented settings (Thulke et al., 2021), code generation (Liu et al., 2020; Parvez et al., 2021) and product review generation (Kim et al., 2020). RAG drastically reduces hallucinations in the generated output (Gao et al., 2023; Tonmoy et al., 2024). 
+
+Our work builds upon the principles of RAG, where we retrieve the relevant papers based on the query and augment them as context for generating the literature review. This also allows the system to be grounded in the retrieved information and be updated with the latest research where the training data limits the parametric knowledge of the LLM. Figure 6 shows our system’s prompt for effective Retrieval Augmented Generation (RAG).

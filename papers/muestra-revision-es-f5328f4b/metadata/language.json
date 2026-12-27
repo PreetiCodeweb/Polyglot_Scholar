@@ -1,0 +1,11 @@
+{
+  "language": "es",
+  "english_engine": "mymemory",
+  "translation_status": "complete",
+  "original_title": "Revision automatica de articulos cientificos",
+  "english_title": "Automatic review of scientific articles",
+  "original_md": "metadata/paper/original.md",
+  "english_md": "metadata/paper/english.md",
+  "skill_md": "metadata/muestra-revision-es/mathpix/muestra-revision-es.md",
+  "partial": false
+}
