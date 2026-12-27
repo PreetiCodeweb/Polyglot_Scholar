@@ -1,6 +1,6 @@
 # Polyglot
 
-Polyglot is a multilingual research-paper workspace. Ask a question in Hindi, Spanish, Chinese, English, or another language. The app detects the language, searches scholarly sources, translates papers into English working copies, writes a cited brief in your language, and opens a reading guide for any paper in the library.
+Polyglot is a multilingual research-paper workspace. Ask a question in Hindi, Spanish, Bengali, Chinese, English, or another language. The app detects the language, searches scholarly sources, translates papers into English working copies, writes a cited brief in your language, and opens a reading guide for any paper in the library.
 
 ## Live links
 

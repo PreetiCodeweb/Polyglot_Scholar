@@ -25,7 +25,13 @@ from packages.polyglot.ingest.pipeline import save_upload
 from packages.polyglot.jobs.queue import enqueue, get_job
 from packages.polyglot.ingest.analysis import paper_analysis_payload
 from packages.polyglot.models import Conversation, Job, Message, Paper, Report
-from packages.polyglot.orchestrator import import_hit, run_research_turn
+from packages.polyglot.orchestrator import (
+    complete_unanswered_conversation,
+    conversation_summary,
+    import_hit,
+    record_search_session,
+    run_research_turn,
+)
 from packages.polyglot.reports.export import export_report
 from packages.polyglot.guide import explain_passage, guide_payload, page_image_file
 from packages.polyglot.search.discovery import discover_papers
@@ -140,6 +146,15 @@ def search(body: SearchIn):
     result["detected"] = detected
     result["english_query"] = query
     result["original_query"] = body.query
+    session = SessionLocal()
+    try:
+        recorded = record_search_session(session, body.query, language, query, result)
+        result["conversation_id"] = recorded.get("conversation_id")
+        result["answer"] = (recorded.get("synthesis") or {}).get("answer") or ""
+    except Exception:
+        session.rollback()
+    finally:
+        session.close()
     return result
 
 
@@ -325,6 +340,8 @@ def chat(body: QueryIn):
             paper_ids=body.paper_ids or None,
             auto_discover=body.auto_discover,
         )
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
     finally:
         session.close()
 
@@ -334,17 +351,7 @@ def list_conversations():
     session = SessionLocal()
     try:
         rows = session.query(Conversation).order_by(Conversation.created_at.desc()).all()
-        return {
-            "conversations": [
-                {
-                    "id": row.id,
-                    "title": row.title,
-                    "user_language": row.user_language,
-                    "created_at": row.created_at.isoformat() if row.created_at else None,
-                }
-                for row in rows
-            ]
-        }
+        return {"conversations": [conversation_summary(session, row) for row in rows]}
     finally:
         session.close()
 
@@ -356,6 +363,7 @@ def get_conversation(conversation_id: str):
         conversation = session.get(Conversation, conversation_id)
         if conversation is None:
             raise HTTPException(status_code=404, detail="Conversation not found")
+        conversation = complete_unanswered_conversation(session, conversation)
         messages = (
             session.query(Message)
             .filter(Message.conversation_id == conversation_id)

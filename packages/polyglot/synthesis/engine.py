@@ -14,7 +14,7 @@ from packages.polyglot.translation.service import translate_preserving_citations
 
 def classify_intent(query: str) -> str:
     q = query.lower()
-    if any(word in q for word in ("compare", "versus", "vs", "difference", "comparison", "comparar", "तुलना")):
+    if any(word in q for word in ("compare", "versus", "vs", "difference", "comparison", "comparar", "तुलना", "তুলনা")):
         return "compare"
     if any(word in q for word in ("gap", "missing", "open problem", "future work", "gap-find")):
         return "gap"
@@ -64,6 +64,10 @@ def _extractive_answer(
     grouped: dict[str, list[dict]] = defaultdict(list)
     for hit in hits:
         grouped[hit["paper_id"]].append(hit)
+    if not grouped:
+        lines.append("No matching passages were found in the ready library papers.")
+        lines.append(f"Query: {query}")
+        return "\n\n".join(lines), citations
 
     seen_papers: set[str] = set()
     cite_index = 0

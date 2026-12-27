@@ -26,7 +26,7 @@ export const api = {
   detect: (query) =>
     fetch("/api/query/detect", { method: "POST", headers: jsonHeaders, body: JSON.stringify({ query }) }).then(parse),
   search: (query) =>
-    fetchWithTimeout("/api/search", { method: "POST", headers: jsonHeaders, body: JSON.stringify({ query, limit: 8 }) }, 25000).then(parse),
+    fetchWithTimeout("/api/search", { method: "POST", headers: jsonHeaders, body: JSON.stringify({ query, limit: 8 }) }, 90000).then(parse),
   papers: () => fetch("/api/papers").then(parse),
   upload: (file) => {
     const body = new FormData();

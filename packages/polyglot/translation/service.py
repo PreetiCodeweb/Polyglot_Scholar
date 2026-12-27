@@ -259,6 +259,14 @@ def _split_chunks(text: str, size: int = CHUNK_SIZE) -> list[str]:
     return [chunk for chunk in chunks if chunk]
 
 
+def _changed_translation(original: str, translated: str, source: str, target: str) -> bool:
+    if not (translated or "").strip():
+        return False
+    if source == target:
+        return True
+    return translated.strip() != (original or "").strip()
+
+
 def _translate_chunk(text: str, source: str, target: str) -> tuple[str, str]:
     protected, held = _protect(text)
     for engine, fn in (
@@ -268,8 +276,11 @@ def _translate_chunk(text: str, source: str, target: str) -> tuple[str, str]:
         ("mymemory", _mymemory),
     ):
         translated = fn(protected, source, target)
-        if translated:
-            return _restore(translated, held), engine
+        if not translated:
+            continue
+        restored = _restore(translated, held)
+        if _changed_translation(text, restored, source, target):
+            return restored, engine
     return text, "passthrough"
 
 
@@ -295,11 +306,11 @@ def translate_text(text: str, source: str, target: str) -> dict[str, str]:
 
     key = _cache_key(text, source, target)
     cached = cache_get(f"tr:{key}")
-    if isinstance(cached, dict) and cached.get("text"):
+    if isinstance(cached, dict) and _changed_translation(text, str(cached.get("text") or ""), source, target):
         cached["cached"] = True
         return cached
     db_cached = _db_cache_get(key)
-    if db_cached:
+    if db_cached and _changed_translation(text, str(db_cached.get("text") or ""), source, target):
         cache_set(f"tr:{key}", db_cached)
         return db_cached
 
